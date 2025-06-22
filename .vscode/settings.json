@@ -1,0 +1,192 @@
+{
+  // VS Code Settings Configuration for Shell Scripting Projects
+
+  // === File Associations ===
+  "files.associations": {
+    "*.sh": "shellscript",
+    "*.bash": "shellscript", 
+    "*.zsh": "shellscript",
+    "*.fish": "fish",
+    "*.bats": "shellscript",
+    ".env*": "dotenv",
+    "Dockerfile*": "dockerfile",
+    ".gitignore": "ignore",
+    ".dockerignore": "ignore"
+  },
+
+  // === ShellCheck Configuration ===
+  "shellcheck.enable": true,
+  "shellcheck.enableQuickFix": true,
+  "shellcheck.run": "onType",
+  "shellcheck.exclude": [],
+  "shellcheck.customArgs": [
+    "-x",  // Follow sourced files
+    "-e", "SC1091"  // Ignore "not following" warnings for dynamic sources
+  ],
+
+  // === Shell Formatting (shfmt) ===
+  "shellformat.useEditorConfig": true,
+  "shellformat.flag": "-i 2 -ci -sr -kp -fn", // 2-space indentation, indent switch cases, space after redirect, keep padding, function braces on same line
+
+  // === Editor Configuration for Shell Files ===
+  "[shellscript]": {
+    "editor.defaultFormatter": "foxundermoon.shell-format",
+    "editor.formatOnSave": true,
+    "editor.formatOnPaste": true,
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2,
+    "editor.detectIndentation": false,
+    "editor.trimAutoWhitespace": true,
+    "editor.rulers": [80, 120],
+    "editor.wordWrap": "bounded",
+    "editor.wordWrapColumn": 120
+  },
+
+  // === IntelliSense & Code Completion ===
+  "bash-ide-vscode.enableSourceErrorDiagnostics": true,
+  "bash-ide-vscode.backgroundAnalysisMaxFiles": 500,
+  "bash-ide-vscode.enableExplainshellIntegration": true,
+
+  // === Terminal Configuration ===
+  "terminal.integrated.defaultProfile.linux": "bash",
+  "terminal.integrated.defaultProfile.osx": "bash", 
+  "terminal.integrated.profiles.linux": {
+    "bash": {
+      "path": "/bin/bash",
+      "args": ["--login"]
+    }
+  },
+
+  // === File Exclusions ===
+  "files.exclude": {
+    "**/.git": true,
+    "**/.svn": true,
+    "**/.hg": true,
+    "**/CVS": true,
+    "**/.DS_Store": true,
+    "**/Thumbs.db": true,
+    "**/*.log": true,
+    "**/node_modules": true,
+    "**/.cache": true,
+    "**/.tmp": true,
+    "**/.temp": true
+  },
+
+  // === Auto-save & File Management ===
+  "files.autoSave": "onFocusChange",
+  "files.trimTrailingWhitespace": true,
+  "files.trimFinalNewlines": true,
+  "files.insertFinalNewline": true,
+  "files.encoding": "utf8",
+  "files.eol": "\n",
+
+  // === Editor Appearance & Behavior ===
+  "editor.minimap.enabled": true,
+  "editor.minimap.maxColumn": 120,
+  "editor.lineNumbers": "on",
+  "editor.renderWhitespace": "boundary",
+  "editor.renderControlCharacters": true,
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": true,
+  "editor.showFoldingControls": "always",
+
+  // === Code Runner Configuration ===
+  "code-runner.runInTerminal": true,
+  "code-runner.preserveFocus": false,
+  "code-runner.clearPreviousOutput": true,
+  "code-runner.saveAllFilesBeforeRun": true,
+  "code-runner.executorMap": {
+    "shellscript": "bash",
+    "bash": "bash",
+    "zsh": "zsh"
+  },
+
+  // === Git & Version Control ===
+  "git.enableSmartCommit": true,
+  "git.confirmSync": false,
+  "git.autofetch": true,
+  "git.pruneOnFetch": true,
+  "gitlens.currentLine.enabled": true,
+  "gitlens.codeLens.enabled": true,
+
+  // === Spell Checker Configuration ===
+  "cSpell.enableFiletypes": [
+    "shellscript",
+    "bash",
+    "markdown",
+    "yaml",
+    "json"
+  ],
+  "cSpell.words": [
+    "bashrc",
+    "zshrc",
+    "stderr",
+    "stdout",
+    "chmod",
+    "chown",
+    "shebang",
+    "pipefail",
+    "errexit"
+  ],
+
+  // === Markdown Configuration ===
+  "[markdown]": {
+    "editor.defaultFormatter": "vscode.markdown-language-features",
+    "editor.formatOnSave": true,
+    "editor.wordWrap": "on",
+    "editor.quickSuggestions": {
+      "other": false,
+      "comments": false,
+      "strings": false
+    }
+  },
+
+  // === YAML Configuration ===
+  "[yaml]": {
+    "editor.defaultFormatter": "vscode.yaml-language-features",
+    "editor.formatOnSave": true,
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2,
+    "editor.autoIndent": "advanced"
+  },
+
+  // === JSON Configuration ===
+  "[json]": {
+    "editor.defaultFormatter": "vscode.json-language-features",
+    "editor.formatOnSave": true
+  },
+
+  // === Search Configuration ===
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/bower_components": true,
+    "**/*.code-search": true,
+    "**/.git": true,
+    "**/logs": true,
+    "**/*.log": true
+  },
+
+  // === Workspace Trust & Security ===
+  "security.workspace.trust.untrustedFiles": "prompt",
+  "security.workspace.trust.banner": "always",
+
+  // === Performance Optimizations ===
+  "extensions.ignoreRecommendations": false,
+  "telemetry.telemetryLevel": "error",
+
+  // === Debugging Configuration ===
+  "debug.console.fontSize": 12,
+  "debug.console.lineHeight": 18,
+  "debug.inlineValues": "on",
+
+  // === Problems Panel Configuration ===
+  "problems.sortOrder": "severity",
+  "problems.showCurrentInStatus": true,
+
+  // === Integrated Terminal Enhancements ===
+  "terminal.integrated.fontSize": 12,
+  "terminal.integrated.lineHeight": 1.2,
+  "terminal.integrated.cursorBlinking": true,
+  "terminal.integrated.copyOnSelection": true,
+  "terminal.integrated.scrollback": 10000
+}

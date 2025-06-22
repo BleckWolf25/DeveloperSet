@@ -1,0 +1,9 @@
+[package]
+name = "rust_template"
+version = "0.1.0"
+edition = "2021"
+
+authors = ["Your Name <you@example.com>"]
+description = "A simple Rust project template."
+
+[dependencies]

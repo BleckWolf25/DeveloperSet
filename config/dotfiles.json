@@ -1,0 +1,295 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "description": "Dotfiles management configuration for DeveloperSet",
+    "last_updated": "2025-06-21",
+    "backup_strategy": "timestamp"
+  },
+  "global_variables": {
+    "GIT_EMAIL": null,
+    "GIT_NAME": null,
+    "DEFAULT_SHELL": "zsh"
+  },
+  "pre_setup_hook": "~/Programming/global/scripts/pre_dotfiles.sh",
+  "post_setup_hook": "~/Programming/global/scripts/post_dotfiles.sh",
+  "dotfiles_directory": "~/Programming/global/dotfiles",
+  "backup_directory": "~/Programming/global/dotfiles/backups",
+  "linking_strategy": "symlink",
+  "conflict_resolution": "backup_and_link",
+  "files": {
+    "shell": {
+      ".zshrc": {
+        "source": "shell/zshrc",
+        "target": "~/.zshrc",
+        "required": true,
+        "backup": true,
+        "template": true,
+        "enabled": true,
+        "variables": {
+          "USER_EMAIL": null,
+          "USER_NAME": null,
+          "PREFERRED_EDITOR": "code"
+        }
+      },
+      ".zshenv": {
+        "source": "shell/zshenv",
+        "target": "~/.zshenv",
+        "required": true,
+        "backup": true,
+        "enabled": true
+      },
+      ".zprofile": {
+        "source": "shell/zprofile",
+        "target": "~/.zprofile",
+        "required": false,
+        "backup": true,
+        "enabled": false
+      },
+      ".bash_profile": {
+        "source": "shell/bash_profile",
+        "target": "~/.bash_profile",
+        "required": false,
+        "backup": true
+      },
+      ".bashrc": {
+        "source": "shell/bashrc",
+        "target": "~/.bashrc",
+        "required": false,
+        "backup": true
+      },
+      ".profile": {
+        "source": "shell/profile",
+        "target": "~/.profile",
+        "required": false,
+        "backup": true
+      }
+    },
+    "git": {
+      ".gitconfig": {
+        "source": "git/gitconfig",
+        "target": "~/.gitconfig",
+        "required": true,
+        "backup": true,
+        "template": true,
+        "variables": {
+          "USER_NAME": null,
+          "USER_EMAIL": null,
+          "SIGNING_KEY": null
+        }
+      },
+      ".gitignore_global": {
+        "source": "git/gitignore_global",
+        "target": "~/.gitignore_global",
+        "required": true,
+        "backup": true
+      },
+      ".gitmessage": {
+        "source": "git/gitmessage",
+        "target": "~/.gitmessage",
+        "required": false,
+        "backup": true
+      }
+    },
+    "ssh": {
+      "config": {
+        "source": "ssh/config",
+        "target": "~/.ssh/config",
+        "required": false,
+        "backup": true,
+        "permissions": "600",
+        "template": true,
+        "variables": {
+          "DEFAULT_USER": null
+        }
+      }
+    },
+    "vim": {
+      ".vimrc": {
+        "source": "vim/vimrc",
+        "target": "~/.vimrc",
+        "required": false,
+        "backup": true
+      },
+      ".config/nvim/init.vim": {
+        "source": "vim/init.vim",
+        "target": "~/.config/nvim/init.vim",
+        "required": false,
+        "backup": true,
+        "create_dirs": true
+      }
+    },
+    "tmux": {
+      ".tmux.conf": {
+        "source": "tmux/tmux.conf",
+        "target": "~/.tmux.conf",
+        "required": false,
+        "backup": true
+      }
+    },
+    "vscode": {
+      "settings.json": {
+        "source": "vscode/settings.json",
+        "target": "~/Library/Application Support/Code/User/settings.json",
+        "required": false,
+        "backup": true,
+        "create_dirs": true
+      },
+      "keybindings.json": {
+        "source": "vscode/keybindings.json",
+        "target": "~/Library/Application Support/Code/User/keybindings.json",
+        "required": false,
+        "backup": true,
+        "create_dirs": true
+      },
+      "snippets": {
+        "source": "vscode/snippets/",
+        "target": "~/Library/Application Support/Code/User/snippets/",
+        "required": false,
+        "backup": true,
+        "create_dirs": true,
+        "type": "directory"
+      }
+    },
+    "terminal": {
+      ".config/alacritty/alacritty.yml": {
+        "source": "terminal/alacritty.yml",
+        "target": "~/.config/alacritty/alacritty.yml",
+        "required": false,
+        "backup": true,
+        "create_dirs": true
+      },
+      "com.googlecode.iterm2.plist": {
+        "source": "terminal/iterm2.plist",
+        "target": "~/Library/Preferences/com.googlecode.iterm2.plist",
+        "required": false,
+        "backup": true
+      }
+    },
+    "language_specific": {
+      ".npmrc": {
+        "source": "node/npmrc",
+        "target": "~/.npmrc",
+        "required": false,
+        "backup": true
+      },
+      ".yarnrc": {
+        "source": "node/yarnrc",
+        "target": "~/.yarnrc",
+        "required": false,
+        "backup": true
+      },
+      ".cargo/config.toml": {
+        "source": "rust/cargo_config.toml",
+        "target": "~/.cargo/config.toml",
+        "required": false,
+        "backup": true,
+        "create_dirs": true
+      },
+      ".pylintrc": {
+        "source": "python/pylintrc",
+        "target": "~/.pylintrc",
+        "required": false,
+        "backup": true
+      },
+      ".pypirc": {
+        "source": "python/pypirc",
+        "target": "~/.pypirc",
+        "required": false,
+        "backup": true,
+        "permissions": "600"
+      }
+    },
+    "macos": {
+      ".macos": {
+        "source": "macos/macos_settings",
+        "target": "~/.macos",
+        "required": false,
+        "backup": true,
+        "executable": true
+      }
+    }
+  },
+  "templates": {
+    "shell/zshrc": {
+      "placeholders": [
+        "{{USER_EMAIL}}",
+        "{{USER_NAME}}",
+        "{{PREFERRED_EDITOR}}"
+      ]
+    },
+    "git/gitconfig": {
+      "placeholders": [
+        "{{USER_NAME}}",
+        "{{USER_EMAIL}}",
+        "{{SIGNING_KEY}}"
+      ]
+    },
+    "ssh/config": {
+      "placeholders": [
+        "{{DEFAULT_USER}}"
+      ]
+    }
+  },
+  "pre_link_commands": [
+    "mkdir -p ~/Programming/global/dotfiles/backups",
+    "mkdir -p ~/.config",
+    "mkdir -p ~/.ssh"
+  ],
+  "post_link_commands": [
+    "chmod 700 ~/.ssh",
+    "chmod 600 ~/.ssh/config 2>/dev/null || true",
+    "source ~/.zshrc 2>/dev/null || true"
+  ],
+  "excluded_files": [
+    ".DS_Store",
+    "*.swp",
+    "*.tmp",
+    ".git",
+    "README.md",
+    "install.sh"
+  ],
+  "installation_groups": {
+    "essential": [
+      ".zshrc",
+      ".zshenv",
+      ".gitconfig",
+      ".gitignore_global"
+    ],
+    "development": [
+      ".vimrc",
+      ".tmux.conf",
+      "settings.json",
+      ".npmrc"
+    ],
+    "optional": [
+      ".macos",
+      "alacritty.yml",
+      "iterm2.plist"
+    ]
+  },
+  "interactive_prompts": {
+    "user_name": {
+      "prompt": "Enter your full name for git configuration",
+      "variable": "USER_NAME",
+      "required": true,
+      "validation": "^[A-Za-z\\s]+$"
+    },
+    "user_email": {
+      "prompt": "Enter your email address for git configuration",
+      "variable": "USER_EMAIL",
+      "required": true,
+      "validation": "^[\\w\\.-]+@[\\w\\.-]+\\.[a-zA-Z]{2,}$"
+    },
+    "signing_key": {
+      "prompt": "Enter your GPG signing key ID (optional)",
+      "variable": "SIGNING_KEY",
+      "required": false
+    },
+    "preferred_editor": {
+      "prompt": "Enter your preferred editor (default: code)",
+      "variable": "PREFERRED_EDITOR",
+      "required": false,
+      "default": "code"
+    }
+  }
+}

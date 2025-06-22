@@ -1,0 +1,81 @@
+{
+  // VS Code Extensions Configuration for Rust Projects
+
+  "recommendations": [
+    // === Core Rust Development ===
+    "rust-lang.rust-analyzer",       // Rust Analyzer - Official Rust language server (replaces RLS)
+    "vadimcn.vscode-lldb",           // CodeLLDB - Advanced debugging for Rust (LLDB-based)
+    "serayuzgur.crates",             // Crates - Enhanced Cargo.toml dependency management
+    "fill-labs.dependi",             // Dependi - Visual dependency management and security scanning
+
+    // === Code Quality & Linting ===
+    "rust-lang.rust-analyzer",       // Includes clippy integration for advanced linting
+    "tamasfe.even-better-toml",      // Even Better TOML - Enhanced TOML support for Cargo.toml
+    "bungcip.better-toml",           // Better TOML - Alternative TOML language support
+
+    // === Testing & Benchmarking ===
+    "swellaby.vscode-rust-test-adapter", // Rust Test Explorer - Visual test runner integration
+    "hdevalke.rust-test-lens",       // Rust Test Lens - Inline test execution buttons
+
+    // === Documentation & Comments ===
+    "augustocdias.tasks-shell-input", // Tasks Shell Input - For custom Rust build tasks
+    "belfz.search-crates-io",        // Search crates.io - Quick crate discovery
+    "dustypomerleau.rust-syntax",    // Rust Syntax - Enhanced syntax highlighting
+
+    // === Cargo & Build Tools ===
+    "panicbit.cargo",                // Cargo - Enhanced Cargo integration
+    "ms-vscode.vscode-json",         // JSON - For configuration files and Cargo features
+
+    // === Web Assembly Development ===
+    "ms-vscode.wasm-wasi-core",      // WebAssembly - WASM development support
+    "webassembly.wasm-bindgen",      // wasm-bindgen - JS/WASM interop tooling
+
+    // === Container & Cloud Native ===
+    "ms-vscode-remote.remote-containers", // Dev Containers - Containerized Rust development
+    "ms-vscode.vscode-docker",       // Docker - Container support for Rust applications
+    "ms-kubernetes-tools.vscode-kubernetes-tools", // Kubernetes - For cloud-native Rust services
+
+    // === Version Control & Collaboration ===
+    "eamodio.gitlens",               // GitLens - Advanced Git integration
+    "github.vscode-pull-request-github", // GitHub PRs - GitHub workflow integration
+    "github.copilot",                // GitHub Copilot - AI-powered code assistance
+
+    // === Performance & Profiling ===
+    "vadimcn.vscode-lldb",           // LLDB debugger for performance profiling
+    "ms-vscode.hexeditor",           // Hex Editor - Binary analysis for systems programming
+
+    // === Cross-Platform Development ===
+    "ms-vscode-remote.remote-ssh",   // Remote SSH - Remote Rust development
+    "ms-vscode.remote-explorer",     // Remote Explorer - Manage remote connections
+
+    // === Embedded Systems & IoT ===
+    "probe-rs.probe-rs-debugger",    // Probe-rs - Embedded Rust debugging
+    "marus25.cortex-debug",          // Cortex Debug - ARM Cortex-M debugging
+
+    // === Code Formatting & Style ===
+    "esbenp.prettier-vscode",        // Prettier - For JSON, YAML, and markdown files
+    "redhat.vscode-yaml",            // YAML - For CI/CD and configuration files
+    "ms-vscode.vscode-markdown",     // Markdown - Enhanced README and documentation
+
+    // === Security & Audit ===
+    "sonarsource.sonarlint-vscode",  // SonarLint - Security and code quality analysis
+    "snyk-security.snyk-vulnerability-scanner", // Snyk - Vulnerability scanning
+
+    // === API & Web Development ===
+    "humao.rest-client",             // REST Client - API testing for Rust web services
+    "rangav.vscode-thunder-client",  // Thunder Client - Alternative API testing tool
+
+    // === Database Integration ===
+    "mtxr.sqltools",                 // SQLTools - Database management for Rust web apps
+    "ms-mssql.data-workspace-vscode" // Data Workspace - Database project management
+  ],
+
+  // === Unwanted Extensions ===
+  // Extensions that might conflict with Rust development workflow
+  "unwantedRecommendations": [
+    "ms-vscode.vscode-typescript-next", // TypeScript - Not needed for pure Rust projects
+    "ms-python.python",                 // Python - Avoid language server conflicts
+    "ms-dotnettools.csharp",            // C# - Prevent debugger conflicts
+    "kalitaalexey.vscode-rust"          // Deprecated Rust extension - use rust-analyzer instead
+  ]
+}

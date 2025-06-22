@@ -1,0 +1,148 @@
+{
+  // VS Code Extensions Configuration for Modern C/C++ Projects
+  // Template for production-ready C/C++ development environment
+  // Supports C17/C23 and C++17/C++20/C++23 standards
+
+  "recommendations": [
+    // === Essential C/C++ Development Stack ===
+    "ms-vscode.cpptools",                    // Official C/C++ IntelliSense, debugging, and code browsing
+    "ms-vscode.cpptools-extension-pack",     // Complete C/C++ toolkit with themes and utilities
+    "llvm-vs-code-extensions.vscode-clangd", // Modern LLVM-based language server (recommended over cpptools)
+    "xaver.clang-format",                    // Industry-standard code formatting with extensive customization
+
+    // === Modern Build Systems & Package Management ===
+    "ms-vscode.cmake-tools",                 // CMake integration with IntelliSense and debugging
+    "twxs.cmake",                           // CMake syntax highlighting and IntelliSense
+    "ms-vscode.makefile-tools",             // Enhanced Makefile support with IntelliSense
+    "mesonbuild.mesonbuild",                // Meson build system support (modern alternative to Make)
+
+    // === Advanced Static Analysis & Code Quality ===
+    "notskm.clang-tidy",                    // Clang-Tidy integration for static analysis
+    "ms-vscode.vscode-clang-tidy",          // Alternative Clang-Tidy implementation
+    "pokowaka.pokowaka-cppcheck",           // Cppcheck static analysis for C/C++
+    "sonarsource.sonarlint-vscode",         // Advanced code quality and security analysis
+    "ms-vscode.vscode-pvs-studio",          // PVS-Studio static analyzer (enterprise-grade)
+
+    // === Debugging & Runtime Analysis ===
+    "vadimcn.vscode-lldb",                  // LLDB debugger with advanced features
+    "webfreak.debug",                       // Native Debug support for GDB/LLDB
+    "ms-vscode.hexeditor",                  // Hex editor for binary analysis and embedded debugging
+    "ms-vscode.vscode-valgrind",            // Valgrind integration for memory analysis
+    "danielpinto8zz6.c-cpp-project-generator", // Project template generator
+
+    // === Modern Testing Frameworks ===
+    "matepek.vscode-catch2-test-adapter",   // Catch2 testing framework (modern C++ testing)
+    "ms-vscode.test-adapter-converter",     // Test framework integration
+    "hbenl.vscode-test-explorer",           // Unified test explorer UI
+    "bbenoist.QUnit",                       // Unit testing support
+    "ms-vscode.vscode-criterion",           // Criterion testing framework for C
+
+    // === Documentation & API Generation ===
+    "cschlosser.doxdocgen",                 // Doxygen documentation generator with modern templates
+    "bbenoist.doxygen",                     // Doxygen syntax highlighting
+    "yzhang.markdown-all-in-one",           // Enhanced Markdown support for README files
+    "bierner.markdown-mermaid",             // Mermaid diagrams in Markdown
+
+    // === Code Formatting & Style Enforcement ===
+    "ms-vscode.vscode-editorconfig",        // EditorConfig support for consistent formatting
+    "esbenp.prettier-vscode",               // Prettier for JSON, YAML, and Markdown files
+    "tamasfe.even-better-toml",             // TOML support for modern config files
+    "redhat.vscode-yaml",                   // Enhanced YAML support
+
+    // === Performance Profiling & Optimization ===
+    "ms-vscode.vscode-perf",                // Linux perf integration
+    "intel.oneapi-analysis-configurator",   // Intel performance analysis tools
+    "ms-vscode.vscode-flame-graph",         // Flame graph visualization for profiling
+    "ms-vscode.vscode-coverage-gutters",    // Code coverage visualization
+
+    // === Cross-Platform & Container Development ===
+    "ms-vscode-remote.remote-containers",   // Development containers support
+    "ms-vscode.vscode-docker",              // Docker integration for containerized builds
+    "ms-vscode-remote.remote-ssh",          // Remote development via SSH
+    "ms-vscode.remote-explorer",            // Remote connection management
+
+    // === Embedded Systems & Cross-Compilation ===
+    "marus25.cortex-debug",                 // ARM Cortex-M debugging support
+    "dan-c-underwood.arm",                  // ARM assembly language support
+    "keroc.hex-fmt",                        // Intel HEX and binary file support
+    "ms-vscode.vscode-serial-monitor",      // Serial port communication for embedded devices
+    "platformio.platformio-ide",           // PlatformIO for embedded development
+
+    // === Assembly & Low-Level Programming ===
+    "13xforever.language-x86-64-assembly",  // x86-64 assembly language support
+    "ms-vscode.vscode-asm",                 // Generic assembly language support
+    "maziac.asm-code-lens",                 // Assembly code navigation and analysis
+
+    // === Version Control & Collaboration ===
+    "eamodio.gitlens",                      // Advanced Git integration with blame, history, and more
+    "github.vscode-pull-request-github",    // GitHub workflow integration
+    "github.copilot",                       // AI-powered code assistance
+    "ms-vsliveshare.vsliveshare",           // Real-time collaborative editing
+
+    // === Security & Vulnerability Management ===
+    "snyk-security.snyk-vulnerability-scanner", // Vulnerability scanning for dependencies
+    "ms-vscode.vscode-security-tools",          // Security analysis integration
+    "securecodewarrior.securecodewarrior",      // Security best practices guidance
+
+    // === Compiler Toolchain Support ===
+    "ms-vscode.vscode-clang",               // Clang compiler integration
+    "ms-vscode.vscode-gcc",                 // GCC compiler support
+    "ms-vscode.vscode-mingw",               // MinGW-w64 for Windows cross-compilation
+    "ms-vscode.vscode-msvc",                // Microsoft Visual C++ compiler
+
+    // === Parallel & High-Performance Computing ===
+    "ms-vscode.vscode-mpi",                 // Message Passing Interface support
+    "ms-vscode.vscode-openmp",              // OpenMP parallel programming
+    "ms-vscode.vscode-cuda",                // NVIDIA CUDA development
+    "ms-vscode.vscode-opencl",              // OpenCL cross-platform computing
+    "ms-vscode.vscode-hip",                 // AMD HIP for GPU computing
+
+    // === Package Management & Dependencies ===
+    "ms-vscode.vscode-conan",               // Conan package manager integration
+    "ms-vscode.vscode-vcpkg",               // Microsoft vcpkg package manager
+    "ms-vscode.vscode-hunter",              // Hunter package manager support
+
+    // === Code Navigation & Refactoring ===
+    "austin.code-gnu-global",               // GNU GLOBAL source code tagging
+    "ms-vscode.vscode-codeql",              // CodeQL for security analysis
+    "ms-vscode.references-view",            // Enhanced reference viewing
+    "gruntfuggly.todo-tree",                // TODO/FIXME comment tracking
+
+    // === Database & Network Programming ===
+    "mtxr.sqltools",                        // SQL database integration
+    "humao.rest-client",                    // HTTP/REST API testing
+    "ms-vscode.vscode-network-tools",       // Network programming utilities
+
+    // === Productivity & UI Enhancements ===
+    "alefragnani.bookmarks",                // Code bookmarks for navigation
+    "oderwat.indent-rainbow",               // Rainbow indentation guides
+    "streetsidesoftware.code-spell-checker", // Spell checking for comments and strings
+    "usernamehw.errorlens",                 // Inline error highlighting
+    "ms-vscode.vscode-typescript-next",     // For JSON schema validation
+
+    // === Language Server Protocol Extensions ===
+    "ms-vscode.vscode-language-server-protocol", // LSP support utilities
+    "ms-vscode.vscode-languageserver-node",      // Node.js LSP implementation tools
+    
+    // === Scientific Computing & Visualization ===
+    "ms-vscode.vscode-numpy",               // NumPy integration for scientific computing
+    "ms-vscode.vscode-matplotlib",          // Matplotlib plotting support
+    "james-yu.latex-workshop"               // LaTeX support for documentation
+  ],
+
+  // === Extensions to Avoid (Potential Conflicts) ===
+  "unwantedRecommendations": [
+    "ms-python.python",                     // Python language server conflicts
+    "ms-dotnettools.csharp",                // C# debugger conflicts with native C debuggers
+    "golang.go",                            // Go language server interference
+    "rust-lang.rust-analyzer",              // Rust analyzer conflicts
+    "ms-vscode.vscode-typescript-next",     // TypeScript interference (keep if needed for JSON)
+    "ms-vscode.vscode-java-pack",           // Java development conflicts
+    "ms-vscode.vscode-php-debug",           // PHP debugger conflicts
+    "ms-vscode.vscode-node-debug2",         // Node.js debugger conflicts
+    "ms-vscode.PowerShell",                 // PowerShell conflicts on Windows
+    "bradlc.vscode-tailwindcss",            // Web development conflicts
+    "formulahendry.code-runner",            // Can interfere with proper build systems
+    "ms-vscode.vscode-json"                 // Included in core VS Code, causes conflicts
+  ]
+}

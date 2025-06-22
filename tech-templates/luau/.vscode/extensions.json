@@ -1,0 +1,30 @@
+{
+  // VS Code Extensions Configuration for Luau/Roblox Projects
+  
+  "recommendations": [
+    // === Luau/Roblox Development ===
+    "johnnyreilly.vscode-luau-lsp",     // Luau LSP - Roblox Luau language server support
+    "local-lua.luau-lsp",               // Luau - Enhanced support for Luau (Roblox scripting)
+    "kennethcejer.roblox-ts",           // Roblox TS - TypeScript to Luau transpiler support
+    "kampfkarren.selene-vscode",        // Selene - Advanced Lua/Luau linter with Roblox support
+    
+    // === Roblox Specific ===
+    "ketho.wow-api-type-annotations",   // WoW API Types - Type annotations for WoW API (if used for Roblox)
+    
+    // === Testing & Quality Assurance ===
+    "ms-vscode.test-adapter-converter", // Test Adapter - For Lua/Luau testing frameworks
+    
+    // === Documentation & Comments ===
+    "ldoc.ldoc-vscode",                 // LDoc - Lua documentation generator integration (if used for Luau)
+  ],
+  "unwantedRecommendations": [
+    // Unwanted extensions for Luau/Roblox
+    "ms-python.python",                 // Python - Avoid language server conflicts
+    "rust-lang.rust-analyzer",          // Rust - Prevent debugger conflicts
+    "ms-dotnettools.csharp",            // C# - Avoid .NET runtime conflicts
+    "ms-vscode.vscode-typescript-next", // TypeScript - May conflict with Luau
+    "ms-vscode.vscode-java-pack",       // Java - Avoid JVM conflicts
+    "golang.go",                        // Go - Prevent language server interference
+    "julialang.language-julia"          // Julia - Avoid REPL conflicts
+  ]
+}

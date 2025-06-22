@@ -1,0 +1,3 @@
+[tools]
+selene = { source = "kampfkarren/selene", version = "0.26.1" }
+stylua = { source = "JohnnyMorganz/StyLua", version = "0.20.0" }

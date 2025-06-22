@@ -1,0 +1,433 @@
+{
+  // VS Code Settings Configuration for Modern C/C++ Projects
+  // Template supporting C17/C23 and C++17/C++20/C++23 standards
+
+  // === C/C++ Language Configuration ===
+  "C_Cpp.default.compilerPath": "",
+  "C_Cpp.default.cStandard": "c23",                    // Latest C standard (fallback to c17 if unsupported)
+  "C_Cpp.default.cppStandard": "c++23",                // Latest C++ standard (fallback to c++20)
+  "C_Cpp.default.intelliSenseMode": "linux-gcc-x64",   // Adjust based on target platform
+  "C_Cpp.default.compilerArgs": [
+    "-Wall",                    // Enable all common warnings
+    "-Wextra",                  // Enable extra warnings
+    "-Wpedantic",               // Enable pedantic warnings for standard compliance
+    "-Wconversion",             // Warn about type conversions that may lose data
+    "-Wshadow",                 // Warn about variable shadowing
+    "-Wundef",                  // Warn about undefined preprocessor identifiers
+    "-Wcast-qual",              // Warn about casts that remove qualifiers
+    "-Wwrite-strings",          // Warn about string literals without const
+    "-std=c23",                 // C standard specification
+    "-g",                       // Generate debugging information
+    "-O2"                       // Optimization level for release builds
+  ],
+  "C_Cpp.default.cppCompilerArgs": [
+    "-Wall",
+    "-Wextra", 
+    "-Wpedantic",
+    "-Wconversion",
+    "-Wshadow",
+    "-Wundef",
+    "-Wcast-qual",
+    "-Wold-style-cast",         // C++-specific: warn about C-style casts
+    "-Woverloaded-virtual",     // C++-specific: warn about hidden virtual functions
+    "-std=c++23",
+    "-g",
+    "-O2"
+  ],
+  "C_Cpp.default.defines": [
+    "_GNU_SOURCE",              // Enable GNU extensions where available
+    "_POSIX_C_SOURCE=200809L"   // Enable POSIX.1-2008 features
+  ],
+  "C_Cpp.default.includePath": [
+    "${workspaceFolder}/**",
+    "${workspaceFolder}/include",
+    "${workspaceFolder}/src",
+    "${workspaceFolder}/lib",
+    "${workspaceFolder}/external",
+    "/usr/include",
+    "/usr/local/include",
+    "/opt/homebrew/include"     // macOS Homebrew path
+  ],
+
+  // === Enhanced IntelliSense Configuration ===
+  "C_Cpp.intelliSenseEngine": "default",
+  "C_Cpp.intelliSenseEngineFallback": "enabled",
+  "C_Cpp.autocomplete": "default",
+  "C_Cpp.errorSquiggles": "enabled",
+  "C_Cpp.dimInactiveRegions": true,
+  "C_Cpp.enhancedColorization": "enabled",
+  "C_Cpp.suggestSnippets": true,
+  "C_Cpp.experimentalFeatures": "enabled",
+  "C_Cpp.vcFormat.indent.braces": false,
+  "C_Cpp.vcFormat.indent.multiLineRelativeTo": "innermost",
+  "C_Cpp.vcFormat.indent.preserveIndentationInComments": true,
+  "C_Cpp.vcFormat.indent.caseLabels": false,
+  "C_Cpp.vcFormat.indent.caseContents": true,
+  "C_Cpp.vcFormat.indent.lambdaBracesWhenParameter": true,
+
+  // === Modern Clangd Configuration (Recommended over cpptools) ===
+  "clangd.path": "clangd",
+  "clangd.arguments": [
+    "--background-index",                    // Build index in background
+    "--clang-tidy",                         // Enable clang-tidy integration
+    "--completion-style=detailed",          // Detailed completion information
+    "--function-arg-placeholders=true",     // Show parameter placeholders
+    "--header-insertion=iwyu",              // Include what you use header insertion
+    "--pch-storage=memory",                 // Store precompiled headers in memory
+    "--pretty",                             // Pretty-print diagnostics
+    "--suggest-missing-includes",           // Suggest missing #include directives
+    "--cross-file-rename",                  // Enable cross-file renaming
+    "--all-scopes-completion",              // Complete symbols from all scopes
+    "--compile-commands-dir=build",         // Directory containing compile_commands.json
+    "--log=error"                           // Reduce log verbosity
+  ],
+  "clangd.fallbackFlags": [
+    "-std=c++23",
+    "-std=c23",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-I${workspaceFolder}/include",
+    "-I${workspaceFolder}/src"
+  ],
+  "clangd.serverCompletionRanking": true,
+  "clangd.detectExtensionConflicts": true,
+
+  // === Advanced Code Formatting ===
+  "editor.formatOnSave": true,
+  "editor.formatOnType": true,
+  "editor.formatOnPaste": true,
+  "editor.defaultFormatter": null,
+
+  // C-specific formatting
+  "[c]": {
+    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.detectIndentation": false,
+    "editor.rulers": [80, 120],
+    "editor.wordWrap": "off"
+  },
+
+  // C++-specific formatting  
+  "[cpp]": {
+    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
+    "editor.formatOnSave": true,
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.detectIndentation": false,
+    "editor.rulers": [80, 120],
+    "editor.wordWrap": "off"
+  },
+
+  // Header files
+  "[h]": {
+    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true
+  },
+
+  // Build system configurations
+  "[cmake]": {
+    "editor.defaultFormatter": "twxs.cmake",
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.rulers": [120]
+  },
+
+  "[makefile]": {
+    "editor.tabSize": 8,
+    "editor.insertSpaces": false,
+    "editor.detectIndentation": false,
+    "editor.trimAutoWhitespace": false
+  },
+
+  // === Clang-Format Configuration ===
+  "C_Cpp.clang_format_style": "{ BasedOnStyle: LLVM, IndentWidth: 4, UseTab: Never, ColumnLimit: 120, BreakBeforeBraces: Linux, AllowShortIfStatementsOnASingleLine: Never, AllowShortLoopsOnASingleLine: false, AllowShortFunctionsOnASingleLine: None, AlignConsecutiveAssignments: Consecutive, AlignConsecutiveDeclarations: Consecutive, AlignTrailingComments: true, SpaceAfterCStyleCast: true, PointerAlignment: Left, ReferenceAlignment: Left, IndentCaseLabels: false, NamespaceIndentation: None, AccessModifierOffset: -2, ConstructorInitializerIndentWidth: 4, ContinuationIndentWidth: 4 }",
+  "C_Cpp.clang_format_fallbackStyle": "LLVM",
+  "clang-format.executable": "clang-format",
+  "clang-format.style": "{ BasedOnStyle: LLVM, IndentWidth: 4, UseTab: Never, ColumnLimit: 120, BreakBeforeBraces: Linux, AllowShortIfStatementsOnASingleLine: Never, AllowShortLoopsOnASingleLine: false, AllowShortFunctionsOnASingleLine: None, AlignConsecutiveAssignments: Consecutive, AlignConsecutiveDeclarations: Consecutive, AlignTrailingComments: true, SpaceAfterCStyleCast: true, PointerAlignment: Left, ReferenceAlignment: Left, IndentCaseLabels: false, NamespaceIndentation: None, AccessModifierOffset: -2 }",
+
+  // === Build System Integration ===
+  "cmake.configureOnOpen": true,
+  "cmake.buildBeforeRun": true,
+  "cmake.clearOutputBeforeBuild": true,
+  "cmake.saveBeforeBuild": true,
+  "cmake.buildTask": true,
+  "cmake.parallelJobs": 0,                             // Use all available cores
+  "cmake.generator": "Ninja",                          // Prefer Ninja for faster builds
+  "cmake.preferredGenerators": [
+    "Ninja Multi-Config",
+    "Ninja",
+    "Unix Makefiles",
+    "MinGW Makefiles",
+    "Visual Studio 17 2022",
+    "Visual Studio 16 2019"
+  ],
+  "cmake.buildDirectory": "${workspaceFolder}/build",
+  "cmake.configureSettings": {
+    "CMAKE_BUILD_TYPE": "Debug",
+    "CMAKE_C_STANDARD": "23",
+    "CMAKE_CXX_STANDARD": "23",
+    "CMAKE_C_STANDARD_REQUIRED": "ON",
+    "CMAKE_CXX_STANDARD_REQUIRED": "ON",
+    "CMAKE_C_EXTENSIONS": "OFF",                       // Disable compiler-specific extensions
+    "CMAKE_CXX_EXTENSIONS": "OFF",
+    "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"              // Generate compile_commands.json
+  },
+
+  // === Makefile Configuration ===
+  "makefile.configurations": [],
+  "makefile.makePath": "make",
+  "makefile.buildLog": "",
+  "makefile.extensionOutputFolder": "./.vscode",
+  "makefile.launchConfigurations": [],
+  "makefile.defaultLaunchConfiguration": {
+    "MIMode": "gdb",
+    "miDebuggerPath": "gdb"
+  },
+
+  // === Advanced Static Analysis ===
+  "clang-tidy.executable": "clang-tidy",
+  "clang-tidy.lintOnSave": true,
+  "clang-tidy.buildPath": "build",
+  "clang-tidy.compileCommandsDir": "build",
+  "clang-tidy.checks": [
+    "bugprone-*",
+    "cert-*",
+    "clang-analyzer-*",
+    "cppcoreguidelines-*",
+    "hicpp-*",
+    "misc-*",
+    "modernize-*",
+    "performance-*",
+    "portability-*",
+    "readability-*",
+    "-readability-magic-numbers",                      // Often too noisy
+    "-cppcoreguidelines-avoid-magic-numbers",          // Often too noisy
+    "-modernize-use-trailing-return-type"              // Style preference
+  ],
+
+  // Cppcheck static analysis
+  "cppcheck.enable": true,
+  "cppcheck.executable": "cppcheck",
+  "cppcheck.configFile": "",
+  "cppcheck.suppressions": "",
+  "cppcheck.includePaths": [
+    "${workspaceFolder}/include",
+    "${workspaceFolder}/src"
+  ],
+  "cppcheck.platform": "native",
+  "cppcheck.standard": ["c23", "c++23"],
+  "cppcheck.language": "c++",
+  "cppcheck.args": [
+    "--enable=warning,style,performance,portability",
+    "--inconclusive",
+    "--force",
+    "--inline-suppr"
+  ],
+
+  // === Enhanced Editor Configuration ===
+  "editor.tabSize": 4,
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": false,
+  "editor.trimAutoWhitespace": true,
+  "editor.renderWhitespace": "boundary",
+  "editor.rulers": [80, 120],
+  "editor.wordWrap": "off",
+  "editor.minimap.enabled": true,
+  "editor.minimap.maxColumn": 120,
+  "editor.showFoldingControls": "always",
+  "editor.foldingStrategy": "indentation",
+  "editor.foldingImportsByDefault": false,
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": "active",
+  "editor.guides.bracketPairsHorizontal": true,
+  "editor.guides.highlightActiveBracketPair": true,
+  "editor.semanticHighlighting.enabled": true,
+  "editor.inlayHints.enabled": "on",
+  "editor.linkedEditing": true,
+
+  // === Code Actions & Refactoring ===
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "explicit",
+    "source.organizeImports": "explicit",
+    "source.sortImports": "explicit"
+  },
+  "editor.lightBulb.enabled": "on",
+  "editor.suggest.insertMode": "replace",
+  "editor.acceptSuggestionOnCommitCharacter": true,
+  "editor.acceptSuggestionOnEnter": "on",
+  "editor.suggestSelection": "first",
+  "editor.suggest.localityBonus": true,
+  "editor.suggest.snippetsPreventQuickSuggestions": false,
+
+  // === File Associations & Language Detection ===
+  "files.associations": {
+    "*.c": "c",
+    "*.h": "c",
+    "*.cpp": "cpp",
+    "*.cxx": "cpp", 
+    "*.cc": "cpp",
+    "*.C": "cpp",
+    "*.hpp": "cpp",
+    "*.hxx": "cpp",
+    "*.hh": "cpp",
+    "*.H": "cpp",
+    "*.inl": "cpp",
+    "*.inc": "cpp",
+    "*.ixx": "cpp",                                    // C++20 modules
+    "*.cppm": "cpp",                                   // C++20 modules
+    "*.s": "asm",
+    "*.S": "asm",
+    "*.asm": "asm",
+    "*.nasm": "asm",
+    "CMakeLists.txt": "cmake",
+    "*.cmake": "cmake",
+    "*.cmake.in": "cmake",
+    "Makefile": "makefile",
+    "makefile": "makefile",
+    "*.mk": "makefile",
+    "*.mak": "makefile",
+    "GNUmakefile": "makefile",
+    "*.ld": "ld",
+    "*.lds": "ld",
+    "*.def": "def",
+    ".clang-format": "yaml",
+    ".clang-tidy": "yaml",
+    "compile_commands.json": "json",
+    "compile_flags.txt": "plaintext"
+  },
+
+  // === Intelligent File Exclusions ===
+  "files.exclude": {
+    "**/.git": true,
+    "**/.svn": true,
+    "**/.hg": true,
+    "**/CVS": true,
+    "**/.DS_Store": true,
+    "**/Thumbs.db": true,
+    "**/build": false,                                 // Keep visible for debugging
+    "**/bin": false,
+    "**/lib": false,
+    "**/obj": true,
+    "**/*.o": true,
+    "**/*.obj": true,
+    "**/*.exe": false,
+    "**/*.out": false,
+    "**/*.so": false,
+    "**/*.dylib": false,
+    "**/*.dll": false,
+    "**/*.a": false,
+    "**/*.lib": false,
+    "**/.vscode": false,
+    "**/cmake-build-*": false,
+    "**/.cmake": true,
+    "**/CMakeFiles": true,
+    "**/CMakeCache.txt": true,
+    "**/__pycache__": true,
+    "**/*.pyc": true,
+    "**/node_modules": true,
+    "**/.ccls-cache": true,
+    "**/.clangd": true
+  },
+
+  // === Search Configuration ===
+  "search.exclude": {
+    "**/build": true,
+    "**/bin": true,
+    "**/lib": true,
+    "**/obj": true,
+    "**/*.o": true,
+    "**/*.obj": true,
+    "**/.git": true,
+    "**/.svn": true,
+    "**/.hg": true,
+    "**/CVS": true,
+    "**/.DS_Store": true,
+    "**/cmake-build-*": true,
+    "**/.cmake": true,
+    "**/CMakeFiles": true,
+    "**/.ccls-cache": true,
+    "**/.clangd": true,
+    "**/compile_commands.json": false,                 // Keep searchable for debugging
+    "**/node_modules": true,
+    "**/__pycache__": true
+  },
+
+  // === Advanced Debugging Configuration ===
+  "debug.allowBreakpointsEverywhere": false,
+  "debug.inlineValues": "on",
+  "debug.toolBarLocation": "floating",
+  "debug.showInStatusBar": "onFirstSessionStart",
+  "debug.console.acceptSuggestionOnEnter": "on",
+  "debug.console.fontSize": 14,
+  "debug.onTaskErrors": "showErrors",
+  "debug.showBreakpointsInOverviewRuler": true,
+  "debug.focusWindowOnBreak": true,
+  "debug.autoExpandLazyVariables": "off",
+
+  // === LLDB Debugger Configuration ===
+  "lldb.suppressUpdateNotifications": true,
+  "lldb.verboseLogging": false,
+  "lldb.dereferencePointers": true,
+  "lldb.evaluationTimeout": 10,
+  "lldb.displayFormat": "auto",
+  "lldb.showDisassembly": "auto",
+  "lldb.consoleMode": "commands",
+  "lldb.launch.expressions": "native",
+  "lldb.library": "",
+  "lldb.adapterType": "native",
+
+  // === Cross-Platform Terminal Configuration ===
+  "terminal.integrated.env.linux": {
+    "CC": "clang",
+    "CXX": "clang++",
+    "CFLAGS": "-Wall -Wextra -Wpedantic -std=c23 -g -O2",
+    "CXXFLAGS": "-Wall -Wextra -Wpedantic -std=c++23 -g -O2",
+    "CMAKE_BUILD_TYPE": "Debug",
+    "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+  },
+  "terminal.integrated.env.osx": {
+    "CC": "clang",
+    "CXX": "clang++", 
+    "CFLAGS": "-Wall -Wextra -Wpedantic -std=c23 -g -O2",
+    "CXXFLAGS": "-Wall -Wextra -Wpedantic -std=c++23 -g -O2",
+    "PATH": "/opt/homebrew/bin:/usr/local/bin:${env:PATH}"
+  },
+  "terminal.integrated.env.windows": {
+    "CC": "clang",
+    "CXX": "clang++",
+    "CFLAGS": "-Wall -Wextra -Wpedantic -std=c23 -g -O2",
+    "CXXFLAGS": "-Wall -Wextra -Wpedantic -std=c++23 -g -O2"
+  },
+  "terminal.integrated.cwd": "${workspaceFolder}",
+  "terminal.integrated.defaultProfile.linux": "bash",
+  "terminal.integrated.defaultProfile.osx": "zsh",
+  "terminal.integrated.defaultProfile.windows": "PowerShell",
+
+  // === Git Integration ===
+  "git.enableSmartCommit": true,
+  "git.confirmSync": false,
+  "git.autofetch": true,
+  "git.allowForcePush": false,
+  "git.untrackedChanges": "mixed",
+  "git.ignoreLimitWarning": true,
+  "git.branchProtection": ["main", "master", "develop"],
+  "git.pullTags": true,
+  "git.pruneOnFetch": true,
+  "git.followTagsWhenSync": true,
+
+  // === Performance Optimization ===
+  "C_Cpp.loggingLevel": "Error",
+  "C_Cpp.workspaceParsingPriority": "highest",
+  "C_Cpp.intelliSenseCachePath": "",
+  "C_Cpp.intelliSenseCacheSize": 8192,               // Increased cache size
+  "C_Cpp.workspaceSymbolsEnabled": true,
+  "C_Cpp.workspaceSymbolsMaxResults": 10000,         // Increased symbol limit
+  "C_Cpp.workspaceSymbolsMaxResultsPerFile": 1000,   // Increased per-file symbol limit
+  "C_Cpp.workspaceSymbolsMaxResultsPerScope": 1000, // Increased scope symbol limit
+  "C_Cpp.workspaceSymbolsMaxResultsPerType": 1000,  // Increased type symbol limit
+  "C_Cpp.workspaceSymbolsMaxResultsPerNamespace": 1000, // Increased namespace symbol limit
+}

@@ -1,0 +1,437 @@
+{
+  // VS Code Settings Configuration for Lua Projects
+
+  // === Lua Language Server Configuration ===
+  "Lua.runtime.version": "Lua 5.4",
+  "Lua.runtime.special": {},
+  "Lua.runtime.unicodeName": false,
+  "Lua.runtime.nonstandardSymbol": [],
+  "Lua.runtime.plugin": "",
+  "Lua.runtime.pluginArgs": [],
+  "Lua.runtime.fileEncoding": "utf8",
+  "Lua.runtime.builtin": {
+    "basic": "default",
+    "bit": "default", 
+    "bit32": "default",
+    "builtin": "default",
+    "coroutine": "default",
+    "debug": "default",
+    "ffi": "default",
+    "io": "default",
+    "jit": "default",
+    "math": "default",
+    "os": "default",
+    "package": "default",
+    "string": "default",
+    "table": "default",
+    "utf8": "default"
+  },
+
+  // === Lua Diagnostics Configuration ===
+  "Lua.diagnostics.enable": true,
+  "Lua.diagnostics.globals": [],
+  "Lua.diagnostics.disable": [],
+  "Lua.diagnostics.severity": {},
+  "Lua.diagnostics.neededFileStatus": {},
+  "Lua.diagnostics.workspaceDelay": 3000,
+  "Lua.diagnostics.workspaceRate": 100,
+  "Lua.diagnostics.libraryFiles": "Opened",
+  "Lua.diagnostics.ignoredFiles": "Opened",
+
+  // === Lua Workspace Configuration ===
+  "Lua.workspace.ignoreDir": [
+    ".vscode",
+    ".git",
+    ".vs",
+    ".idea",
+    "node_modules",
+    ".svn",
+    ".hg"
+  ],
+  "Lua.workspace.ignoreSubmodules": true,
+  "Lua.workspace.useGitIgnore": true,
+  "Lua.workspace.maxPreload": 5000,
+  "Lua.workspace.preloadFileSize": 500,
+  "Lua.workspace.library": [],
+  "Lua.workspace.checkThirdParty": true,
+  "Lua.workspace.userThirdParty": [],
+
+  // === Lua Completion Configuration ===
+  "Lua.completion.enable": true,
+  "Lua.completion.callSnippet": "Both",
+  "Lua.completion.keywordSnippet": "Both",
+  "Lua.completion.displayContext": 6,
+  "Lua.completion.workspaceWord": true,
+  "Lua.completion.showWord": "Fallback",
+  "Lua.completion.autoRequire": true,
+  "Lua.completion.showParams": true,
+  "Lua.completion.requireSeparator": ".",
+
+  // === Lua Hover & Signature Help ===
+  "Lua.hover.enable": true,
+  "Lua.hover.previewFields": 50,
+  "Lua.hover.enumsLimit": 5,
+  "Lua.signatureHelp.enable": true,
+
+  // === Lua Formatting Configuration ===
+  "Lua.format.enable": true,
+  "Lua.format.defaultConfig": {
+    "indent_style": "space",
+    "indent_size": "2",
+    "tab_width": "2",
+    "continuation_indent_size": "2",
+    "max_line_length": "120",
+    "end_of_line": "auto",
+    "insert_final_newline": "true",
+    "quote_style": "double",
+    "call_arg_parentheses": "keep",
+    "detect_end_of_line": "true",
+    "trailing_table_separator": "smart",
+    "space_around_table_field_list": "true",
+    "space_before_attribute": "true",
+    "space_before_function_open_parenthesis": "false",
+    "space_before_function_call_open_parenthesis": "false",
+    "space_before_closure_open_parenthesis": "false",
+    "space_before_function_call_single_arg": "true",
+    "space_before_open_square_bracket": "false",
+    "space_inside_function_call_parentheses": "false",
+    "space_inside_function_param_list_parentheses": "false",
+    "space_inside_square_brackets": "false",
+    "chop_down_table": "false",
+    "chop_down_parameter": "false",
+    "chop_down_kv_table": "true",
+    "table_sep": ",",
+    "column_table_limit": "0",
+    "break_all_list_when_line_exceed": "false",
+    "auto_collapse_lines": "false"
+  },
+
+  // === Code Actions & IntelliSense ===
+  "Lua.IntelliSense.searchDepth": 0,
+  "Lua.IntelliSense.fastGlobal": true,
+  "Lua.addonManager.enable": true,
+
+  // === Telemetry & Misc ===
+  "Lua.telemetry.enable": false,
+  "Lua.misc.parameters": [],
+  "Lua.misc.executablePath": "",
+
+  // === Editor Configuration ===
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": false,
+  "editor.trimAutoWhitespace": true,
+  "editor.renderWhitespace": "boundary",
+  "editor.rulers": [80, 120],
+  "editor.wordWrap": "off",
+  "editor.minimap.enabled": true,
+  "editor.showFoldingControls": "always",
+  "editor.foldingStrategy": "indentation",
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": "active",
+  "editor.semanticHighlighting.enabled": true,
+
+  // === Language-Specific Formatting ===
+  "editor.formatOnSave": true,
+  "editor.formatOnType": true,
+  "editor.formatOnPaste": true,
+  "[lua]": {
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true,
+    "editor.detectIndentation": false,
+    "editor.trimAutoWhitespace": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll": "explicit"
+    }
+  },
+  "[json]": {
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true
+  },
+  "[yaml]": {
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true
+  },
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "editor.quickSuggestions": {
+      "other": false,
+      "comments": false,
+      "strings": false
+    }
+  },
+
+  // === File Associations ===
+  "files.associations": {
+    "*.lua": "lua",
+    "*.rockspec": "lua",
+    "*.nse": "lua",
+    "*.p8": "lua",
+    "*.love": "lua",
+    "*.wlua": "lua",
+    "*.fcgi": "lua",
+    "*.nginx": "nginx",
+    "*.conf": "nginx",
+    "rockspec": "lua",
+    ".luacheckrc": "lua",
+    ".luacompleterc": "json",
+    "*.toc": "plaintext",
+    "*.xml": "xml"
+  },
+
+  // === File Exclusions ===
+  "files.exclude": {
+    "**/.git": true,
+    "**/.svn": true,
+    "**/.hg": true,
+    "**/CVS": true,
+    "**/.DS_Store": true,
+    "**/Thumbs.db": true,
+    "**/.vscode": false,
+    "**/node_modules": true,
+    "**/*.pyc": true,
+    "**/__pycache__": true,
+    "**/luac.out": true,
+    "**/*.luac": true,
+    "**/logs": false,
+    "**/cache": true,
+    "**/.luarocks": false,
+    "**/rocks": false
+  },
+
+  // === Search Configuration ===
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/*.lock": true,
+    "**/.git": true,
+    "**/.svn": true,
+    "**/.hg": true,
+    "**/CVS": true,
+    "**/.DS_Store": true,
+    "**/luac.out": true,
+    "**/*.luac": true,
+    "**/cache": true,
+    "**/.luarocks": true
+  },
+
+  // === Luacheck Configuration ===
+  "luacheck.enable": true,
+  "luacheck.executablePath": "luacheck",
+  "luacheck.configFilePath": ".luacheckrc",
+  "luacheck.options": [
+    "--formatter", "plain",
+    "--codes",
+    "--ranges"
+  ],
+  "luacheck.onSave": true,
+  "luacheck.onType": false,
+  "luacheck.maxBuffer": 262144,
+
+  // === Lua Debug Configuration ===
+  "lua-debug.settings.outputCapture": [
+    "print",
+    "io.write", 
+    "stderr"
+  ],
+  "lua-debug.settings.displayOptions": {
+    "showFileNameOnly": false,
+    "showFunctionName": true,
+    "showFunctionArgs": true
+  },
+
+  // === Terminal Configuration ===
+  "terminal.integrated.env.linux": {
+    "LUA_PATH": "./?.lua;./?/init.lua;/usr/local/share/lua/5.4/?.lua;/usr/local/share/lua/5.4/?/init.lua;/usr/local/lib/lua/5.4/?.lua;/usr/local/lib/lua/5.4/?/init.lua",
+    "LUA_CPATH": "./?.so;/usr/local/lib/lua/5.4/?.so;/usr/local/lib/lua/5.4/loadall.so"
+  },
+  "terminal.integrated.env.osx": {
+    "LUA_PATH": "./?.lua;./?/init.lua;/usr/local/share/lua/5.4/?.lua;/usr/local/share/lua/5.4/?/init.lua;/usr/local/lib/lua/5.4/?.lua;/usr/local/lib/lua/5.4/?/init.lua",
+    "LUA_CPATH": "./?.so;/usr/local/lib/lua/5.4/?.so;/usr/local/lib/lua/5.4/loadall.so"
+  },
+  "terminal.integrated.env.windows": {
+    "LUA_PATH": ".\\?.lua;.\\?\\init.lua",
+    "LUA_CPATH": ".\\?.dll"
+  },
+  "terminal.integrated.cwd": "${workspaceFolder}",
+
+  // === Git Configuration ===
+  "git.enableSmartCommit": true,
+  "git.confirmSync": false,
+  "git.autofetch": true,
+  "git.allowForcePush": false,
+  "git.untrackedChanges": "mixed",
+  "git.ignoreLimitWarning": true,
+
+  // === IntelliSense & Code Completion ===
+  "editor.suggest.insertMode": "replace",
+  "editor.acceptSuggestionOnCommitCharacter": true,
+  "editor.acceptSuggestionOnEnter": "on",
+  "editor.suggestSelection": "first",
+  "editor.suggest.localityBonus": true,
+  "editor.suggest.snippetsPreventQuickSuggestions": false,
+  "editor.quickSuggestions": {
+    "other": true,
+    "comments": false,
+    "strings": true
+  },
+
+  // === Code Actions & Refactoring ===
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "explicit"
+  },
+  "editor.lightBulb.enabled": true,
+
+  // === Testing Configuration ===
+  "code-runner.executorMap": {
+    "lua": "lua",
+    "luau": "luau"
+  },
+  "code-runner.runInTerminal": true,
+  "code-runner.preserveFocus": false,
+  "code-runner.clearPreviousOutput": true,
+  "code-runner.saveAllFilesBeforeRun": false,
+  "code-runner.saveFileBeforeRun": true,
+
+  // === Debugging Configuration ===
+  "debug.allowBreakpointsEverywhere": false,
+  "debug.inlineValues": "on",
+  "debug.toolBarLocation": "floating",
+  "debug.showInStatusBar": "onFirstSessionStart",
+  "debug.console.acceptSuggestionOnEnter": "off",
+
+  // === Performance Optimization ===
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/.git/**": true,
+    "**/cache/**": true,
+    "**/*.luac": true,
+    "**/luac.out": true
+  },
+
+  // === Auto-save Configuration ===
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 1000,
+
+  // === Problems Panel ===
+  "problems.decorations.enabled": true,
+  "problems.showCurrentInStatus": true,
+
+  // === Security & Trust ===
+  "security.workspace.trust.untrustedFiles": "prompt",
+  "security.workspace.trust.enabled": true,
+
+  // === Game Development Specific ===
+  // LÖVE2D Configuration
+  "love2d.path": "",
+  "love2d.version": "11.4",
+
+  // World of Warcraft Addon Development
+  "wow-api.version": "retail",
+  "wow-api.enableTypeHinting": true,
+
+  // === OpenResty/Nginx Configuration ===
+  "nginx.format.enable": true,
+  "nginx.executablePath": "",
+
+  // === Documentation Configuration ===
+  "ldoc.path": "ldoc",
+  "ldoc.configPath": "config.ld",
+
+  // === Productivity Features ===
+  "breadcrumbs.enabled": true,
+  "editor.minimap.maxColumn": 120,
+  "editor.scrollBeyondLastLine": false,
+  "workbench.editor.enablePreview": false,
+  "workbench.editor.enablePreviewFromQuickOpen": false,
+  "workbench.startupEditor": "newUntitledFile",
+
+  // === Code Spell Checker ===
+  "cSpell.enableFiletypes": [
+    "lua",
+    "luau"
+  ],
+  "cSpell.words": [
+    "coroutine",
+    "ipairs",
+    "metamethod",
+    "metatable",
+    "metatables",
+    "openresty",
+    "resty",
+    "nginx",
+    "ngx",
+    "luajit",
+    "luarocks",
+    "rockspec",
+    "busted",
+    "penlight",
+    "lapis",
+    "moonscript",
+    "fennel"
+  ],
+
+  // === Better Comments Configuration ===
+  "better-comments.tags": [
+    {
+      "tag": "!",
+      "color": "#FF2D00",
+      "strikethrough": false,
+      "underline": false,
+      "backgroundColor": "transparent",
+      "bold": false,
+      "italic": false
+    },
+    {
+      "tag": "?",
+      "color": "#3498DB", 
+      "strikethrough": false,
+      "underline": false,
+      "backgroundColor": "transparent",
+      "bold": false,
+      "italic": false
+    },
+    {
+      "tag": "--",
+      "color": "#474747",
+      "strikethrough": true,
+      "underline": false,
+      "backgroundColor": "transparent",
+      "bold": false,
+      "italic": false
+    },
+    {
+      "tag": "todo",
+      "color": "#FF8C00",
+      "strikethrough": false,
+      "underline": false,
+      "backgroundColor": "transparent",
+      "bold": false,
+      "italic": false
+    },
+    {
+      "tag": "*",
+      "color": "#98C379",
+      "strikethrough": false,
+      "underline": false,
+      "backgroundColor": "transparent",
+      "bold": false,
+      "italic": false
+    }
+  ],
+
+  // === Embedded Lua Environments ===
+  // Redis Lua Scripting
+  "redis.path": "",
+  
+  // Wireshark Lua Dissectors
+  "wireshark.path": "",
+  
+  // VLC Lua Extensions
+  "vlc.path": "",
+
+  // === Solar2D/Corona SDK ===
+  "corona.sdkPath": "",
+  "corona.deviceTarget": "simulator",
+  "corona.buildSettings": "build.settings"
+}

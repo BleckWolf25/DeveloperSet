@@ -1,0 +1,56 @@
+{
+  // VS Code Extensions Configuration for Java Projects
+  "recommendations": [
+
+    // === Core Java Development ===
+    "redhat.java",                    // Language Support for Java by Red Hat - Core Java language features
+    "vscjava.vscode-java-debug",      // Debugger for Java - Essential debugging capabilities
+    "vscjava.vscode-java-test",       // Test Runner for Java - JUnit and TestNG support
+    "vscjava.vscode-maven",           // Maven for Java - Maven project management
+    "vscjava.vscode-gradle",          // Gradle for Java - Gradle build tool support
+    "vscjava.vscode-java-dependency", // Project Manager for Java - Dependency management
+    "vscjava.vscode-java-pack",       // Extension Pack for Java - Bundles essential Java extensions
+
+    // === Code Quality & Formatting ===
+    "sonarsource.sonarlint-vscode",   // SonarLint - Code quality and security analysis
+    "redhat.vscode-xml",              // XML Language Support - For Maven POM files and configuration
+    "vscjava.vscode-spring-initializr", // Spring Initializr Java Support - Spring Boot project generation
+    "vmware.vscode-spring-boot",      // Spring Boot Tools - Enhanced Spring Boot support
+
+    // === Testing & Coverage ===
+    "formulahendry.code-runner",      // Code Runner - Quick code execution for testing snippets
+    "ryanluker.vscode-coverage-gutters", // Coverage Gutters - Visual test coverage indicators
+
+    // === Documentation & Comments ===
+    "shengchen.vscode-checkstyle",    // Checkstyle for Java - Code style checking
+    "dgileadi.java-decompiler",       // Java Decompiler - View compiled class files
+
+    // === Git & Version Control ===
+    "eamodio.gitlens",                // GitLens - Enhanced Git capabilities
+    "github.vscode-pull-request-github", // GitHub Pull Requests - GitHub integration
+
+    // === Productivity & Code Enhancement ===
+    "formulahendry.auto-rename-tag",  // Auto Rename Tag - Useful for XML/HTML in Java web projects
+    "bradlc.vscode-tailwindcss",      // Tailwind CSS IntelliSense - For modern Java web applications
+    "ms-vscode.vscode-json",          // JSON Language Features - Enhanced JSON support
+    "redhat.vscode-yaml",             // YAML Language Support - For configuration files
+
+    // === Database & API Development ===
+    "ms-mssql.mssql",                 // SQL Server (mssql) - Database connectivity
+    "humao.rest-client",              // REST Client - API testing within VS Code
+
+    // === Container & Cloud Development ===
+    "ms-vscode.vscode-docker",        // Docker - Container support for Java applications
+    "ms-kubernetes-tools.vscode-kubernetes-tools", // Kubernetes - For cloud-native Java apps
+
+    // === Performance & Profiling ===
+    "oracle.oracle-java"              // Oracle Java SE Extension - Official Oracle Java support
+  ],
+
+  // === Optional Extensions (Unwanted) ===
+  // These extensions might conflict or are not recommended for Java development
+  "unwantedRecommendations": [
+    "ms-vscode.vscode-typescript-next", // TypeScript - Not needed for pure Java projects
+    "ms-python.python"                   // Python - Avoid language conflicts in Java-focused projects
+  ]
+}
