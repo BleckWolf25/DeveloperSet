@@ -24,7 +24,7 @@ jobs:
           cache: true
 
       - name: Verify Formatting
-        if: runner.os != 'Windows'
+        if: runner.os == 'Linux'
         run: |
           if [ -n "$(gofmt -l .)" ]; then
             echo "The following files are not formatted with gofmt:"
@@ -36,6 +36,7 @@ jobs:
         run: go vet ./...
 
       - name: Run golangci-lint
+        if: runner.os == 'Linux'
         uses: golangci/golangci-lint-action@v6
         with:
           version: v1.58.0

@@ -12,4 +12,5 @@ linters:
     - unused
     - gofmt
 
-version: "2"
+issues:
+  exclude-use-default: true
