@@ -1,0 +1,10 @@
+[user]
+	name = Developer
+	email = developer@example.com
+
+[core]
+	editor = nvim
+	autocrlf = input
+
+[pull]
+	rebase = true

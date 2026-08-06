@@ -1,79 +1,112 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/Shell%20Toolkit-DeveloperSet-blueviolet?style=for-the-badge" alt="DeveloperSet Logo"/>
+  <img src="https://img.shields.io/badge/DeveloperSet-Go%20%7C%20Cobra%20%7C%20Charm%20TUI-7D56F4?style=for-the-badge" alt="DeveloperSet Banner"/>
 </p>
 
 <h1 align="center">DeveloperSet</h1>
 
 <p align="center">
-  <b>Automate your developer environment with style, power, and ease.</b><br>
-  <i>Dotfiles, folders, and tools—beautifully managed.</i>
+  <b>Declarative, compiled, cross-platform developer environment manager.</b><br>
+  <i>Dotfiles, folders, packages, and hooks—managed with style and power across Windows, macOS, and Linux.</i>
 </p>
 
 ---
 
 ## 🚀 Quick Start
 
-1. **Clone the repository:**
+### One-Line Installers
 
-   ```sh
-   git clone &lt;your-repo-url&gt;
-   cd DeveloperSet
-   ```
+**Unix (Linux & macOS):**
 
-2. **Read the [Setup Guide](docs/setup.md)** for step-by-step installation.
-3. **Customize your config files** in the `config/` directory.
-4. **Run the bootstrap script:**
+```sh
+curl -fsSL https://raw.githubusercontent.com/BleckWolf25/DeveloperSet/main/install.sh | sh
+```
 
-   ```sh
-   ./setup/bootstrap.sh
-   ```
+**Windows (PowerShell):**
 
----
-
-## ✨ Features
-
-- Modular dotfiles management with templates and variables
-- Customizable folder structures
-- Automated tool installation (Homebrew, npm, etc.)
-- Pre/post setup hooks for advanced workflows
-- Friendly, colorized logging
-- Easy configuration via JSON files
+```powershell
+iwr -useb https://raw.githubusercontent.com/BleckWolf25/DeveloperSet/main/install.ps1 | iex
+```
 
 ---
 
-## 📚 Documentation
+## 🛠️ Usage Commands
 
-- [Setup & Installation Guide](docs/setup.md)
-- [FAQ](docs/faq.md)
-- [Design Overview](docs/design.md)
+```bash
+# 1. Initialize interactive setup wizard (Charm TUI)
+developerset init
+
+# 2. Inspect configuration and system health
+developerset check
+
+# 3. Apply declarative configuration idempotently
+developerset apply
+
+# 4. Dry-run mode to preview changes
+developerset apply --dry-run
+
+# 5. Pull latest git repository changes and re-apply
+developerset sync
+```
+
+---
+
+## 📄 Declarative Configuration (`.developerset.toml`)
+
+```toml
+[meta]
+version = "1.0"
+name = "My Developer Environment"
+
+[folders]
+create = [
+  "~/Projects/work",
+  "~/Projects/personal",
+  "~/.config/custom-tools"
+]
+
+[packages]
+common = ["git", "neovim", "fzf", "ripgrep"]
+windows = ["winget:Git.Git", "choco:fzf"]
+macos = ["brew:neovim", "brew:fzf"]
+linux = ["apt:ripgrep", "pacman:fzf"]
+
+[dotfiles]
+strategy = "symlink" # "symlink" or "copy"
+backup = true
+
+[[dotfiles.files]]
+src = "config/zsh/.zshrc"
+dst = "~/.zshrc"
+os = ["macos", "linux"]
+
+[[dotfiles.files]]
+src = "config/git/.gitconfig"
+dst = "~/.gitconfig"
+
+[hooks]
+post_apply = [
+  "git submodule update --init --recursive"
+]
+```
+
+---
+
+## ✨ Key Architectural Highlights
+
+- **Compiled & Zero Dependencies**: Built in **Go** for zero-runtime single binary deployment.
+- **Charm TUI Styling**: Beautiful terminal interface powered by `lipgloss`, `huh`, and `bubbletea`.
+- **Idempotency Engine**: Performs non-destructive checks before modifying directory trees, package installs, or dotlinks.
+- **Cross-Platform Symlinking**: Safe symlinking with timestamped automated backups (`.bak.TIMESTAMP`) and Windows Junction (`mklink /J`) fallbacks.
+- **Package Manager Router**: Unified router mapping `winget`, `choco`, `brew`, `apt`, `pacman`, and `dnf`.
+
+---
+
+## 🤝 Contributing & Security
+
+Contributions are welcome! Please review our guidelines before submitting pull requests:
+
 - [Contributing Guide](CONTRIBUTING.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Security Policy](SECURITY.md)
 
----
-
-## 🛠️ Configuration
-
-Edit the files in the `config/` directory:
-
-- `dotfiles.json` — Manage dotfiles, templates, and variables
-- `folders.json` — Define your folder structure
-- `tools.json` — Specify development tools and packages
-
----
-
-## 🤝 Contributing
-
-We welcome contributions! Please read our [Contributing Guide](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md) before submitting issues or pull requests.
-
----
-
-## 💬 Community & Support
-
-- For questions, see the [FAQ](docs/faq.md)
-- Open an issue or discussion for help
-
----
-
-<p align="center">
-  <b>Make your developer environment delightful. Start with DeveloperSet!</b>
-</p>
+Licensed under the [MIT License](LICENSE).

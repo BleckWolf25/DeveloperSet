@@ -1,39 +1,9 @@
 {
-  // VS Code Extensions Configuration for Shell Scripting Projects
-
-  "recommendations": [
-    // === Shell Core Development ===
-    "timonwong.shellcheck",           // ShellCheck linting for robust shell scripts
-    "foxundermoon.shell-format",      // Shell script formatter (shfmt integration)
-    "mads-hartmann.bash-ide-vscode",  // Bash IDE with IntelliSense and debugging
-    "rogalmic.bash-debug",            // Bash debugger for step-through debugging
-
-    // === Enhanced Shell Support ===
-    "jetmartin.bats",                 // Bats testing framework support
-    "ms-vscode.vscode-json",          // JSON support for config files
-    "redhat.vscode-yaml",             // YAML support for CI/CD and configs
-
-    // === Code Quality & Linting ===
-    "streetsidesoftware.code-spell-checker", // Spell checking for comments/docs
-    "editorconfig.editorconfig",      // Consistent coding styles across editors
-    "ms-vscode.vscode-github-issue-prs", // GitHub integration
-
-    // === Documentation and Comments ===
-    "yzhang.markdown-all-in-one",     // Comprehensive Markdown support
-    "davidanson.vscode-markdownlint", // Markdown linting
-    "bierner.github-markdown-preview", // Enhanced GitHub-flavored Markdown
-
-    // === Git and Version Control ===
-    "eamodio.gitlens",                // Supercharged Git capabilities
-    "github.vscode-pull-request-github", // GitHub Pull Requests
-
-    // === Terminal and Execution ===
-    "ms-vscode.vscode-terminal-tabs", // Better terminal management
-    "formulahendry.code-runner",      // Quick script execution
-
-    // === Optional but Useful ===
-    "ms-vscode.vscode-docker",        // Docker support for containerized scripts
-    "ms-vscode-remote.remote-containers", // Dev containers support
-    "github.copilot"                  // AI pair programming (if available)
-  ]
+    "recommendations": [
+        "formulahendry.code-runner",
+        "quillaja.goasm",
+        "golang.go",
+        "msyrus.go-doc",
+        "nhoizey.gremlins"
+    ]
 }

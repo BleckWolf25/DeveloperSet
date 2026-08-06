@@ -1,0 +1,21 @@
+{
+  "DeveloperSet": {
+    "scope": "go",
+    "prefix": "fileheader",
+    "body": [
+      "// Copyright (c) $CURRENT_YEAR BleckWolf25. Licensed under the MIT License.",
+      "",
+      "// Package ${1:pkgname} ${2:provides a brief one-line summary of functionality.}",
+      "//",
+      "// ${3:Detailed explanation of the package purpose, behavior, and high-level architecture.}",
+      "package ${1:pkgname}",
+      "",
+      "import (",
+      "\t\"${4:fmt}\"",
+      ")",
+      "",
+      "$0"
+    ],
+    "description": "Insert standard BleckWolf25 Go package header"
+  }
+}

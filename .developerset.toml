@@ -1,0 +1,34 @@
+[meta]
+version = '1.0'
+name = 'Test Env'
+author = 'BleckWolf25Test'
+description = 'Declarative cross-platform developer environment'
+
+[folders]
+create = ['~/Projects/work', '~/Projects/personal', '~/.config/custom-tools']
+
+[packages]
+common = ['git', 'neovim', 'fzf', 'ripgrep']
+windows = ['winget:Git.Git', 'choco:fzf']
+macos = ['brew:neovim', 'brew:fzf']
+linux = ['apt:ripgrep', 'pacman:fzf']
+
+[dotfiles]
+strategy = 'symlink'
+backup = true
+
+[[dotfiles.files]]
+Src = 'config/zsh/.zshrc'
+Dst = '~/.zshrc'
+OS = ['macos', 'linux']
+Backup = false
+
+[[dotfiles.files]]
+Src = 'config/git/.gitconfig'
+Dst = '~/.gitconfig'
+OS = []
+Backup = false
+
+[hooks]
+pre_apply = []
+post_apply = []

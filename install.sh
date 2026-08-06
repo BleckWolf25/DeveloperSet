@@ -1,43 +1,34 @@
-#!/opt/homebrew/bin/bash
+#!/usr/bin/env sh
+set -e
 
-# DeveloperSet - Universal Installer
-# version: 1.0
-# author: BleckWolf25
-# license: MIT
-# contributors:
-# This script bootstraps your environment by running the main setup script.
-# Usage: ./install.sh
-# depends on: setup/bootstrap.sh
+# DeveloperSet Unix Installer (Linux & macOS)
+REPO="BleckWolf25/DeveloperSet"
+INSTALL_DIR="${INSTALL_DIR:-/usr/local/bin}"
 
-set -euo pipefail
+OS="$(uname -s | tr '[:upper:]' '[:lower:]')"
+ARCH="$(uname -m)"
 
-# Welcome message
-cat <<'EOF'
-========================================
-  🚀 DeveloperSet Universal Installer
-========================================
+case "$ARCH" in
+  x86_64) ARCH="amd64" ;;
+  aarch64|arm64) ARCH="arm64" ;;
+  *) echo "Unsupported architecture: $ARCH"; exit 1 ;;
+esac
 
+echo "🚀 Installing DeveloperSet for ${OS}/${ARCH}..."
 
-EOF
+RELEASE_URL="https://github.com/${REPO}/releases/latest/download/developerset_${OS}_${ARCH}.tar.gz"
 
-# Ensure scripts are executable
-chmod +x setup/*.sh
+TMP_DIR="$(mktemp -d)"
+trap 'rm -rf "$TMP_DIR"' EXIT
 
-# Run the main bootstrap script
-if [[ -f "./setup/bootstrap.sh" ]]; then
-  if [[ $EUID -eq 0 ]]; then
-    echo "========================================================"
-    echo "⚠️  Do not run as root! Use regular user privileges."
-    echo "========================================================"
-    exit 1
-  fi
-  ./setup/bootstrap.sh
+curl -fsSL "$RELEASE_URL" -o "$TMP_DIR/developerset.tar.gz"
+tar -xzf "$TMP_DIR/developerset.tar.gz" -C "$TMP_DIR"
+
+if [ -w "$INSTALL_DIR" ]; then
+  mv "$TMP_DIR/developerset" "$INSTALL_DIR/developerset"
 else
-  echo "Error: setup/bootstrap.sh not found!" >&2
-  exit 1
+  sudo mv "$TMP_DIR/developerset" "$INSTALL_DIR/developerset"
 fi
 
-cat <<'EOF'
-
-🎉 Setup complete! See README.md and docs/ for more info.
-EOF
+echo "✨ DeveloperSet installed successfully to ${INSTALL_DIR}/developerset!"
+echo "Run 'developerset init' or 'developerset apply' to get started."
